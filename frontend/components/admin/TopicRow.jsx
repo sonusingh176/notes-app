@@ -20,7 +20,7 @@ export default function TopicRow({ topic, onDeleteClick }) {
         <div className="flex justify-end gap-2">
           <Link
             href={`/admin/subject/${topic._id}/edit`}
-            className="rounded-lg px-3 py-1.5 text-sm text-[#b480ff] hover:bg-[#b480ff]/10"
+            className="rounded-lg px-3 py-1.5 text-sm text-[#fbbf24] hover:bg-[#f97316]/10"
           >
             Edit
           </Link>

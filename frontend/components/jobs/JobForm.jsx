@@ -27,7 +27,7 @@ export default function JobForm({ initialData = {}, onSubmit, submitLabel = "Sav
 
   const set = (field) => (e) => setForm((p) => ({ ...p, [field]: e.target.value }));
 
-  const inputClass = "w-full rounded-lg border border-white/10 bg-[#1b2231] px-4 py-2.5 text-white outline-none focus:border-[#b480ff]";
+  const inputClass = "w-full rounded-lg border border-white/10 bg-[#1b2231] px-4 py-2.5 text-white outline-none focus:border-[#f97316]";
 
   return (
     <form onSubmit={(e) => { e.preventDefault(); onSubmit(form); }} className="max-w-xl space-y-4">
@@ -100,7 +100,7 @@ export default function JobForm({ initialData = {}, onSubmit, submitLabel = "Sav
         <textarea value={form.notes} onChange={set("notes")} rows={3} className={inputClass} placeholder="Any additional notes..." />
       </div>
 
-      <button type="submit" className="rounded-lg bg-gradient-to-r from-indigo-600 to-[#b480ff] px-6 py-2.5 font-semibold text-white">
+      <button type="submit" className="rounded-lg bg-gradient-to-r from-[#f97316] to-[#fbbf24] px-6 py-2.5 font-semibold text-white shadow-[0_0_15px_-3px_rgba(249,115,22,0.4)] hover:opacity-95 transition">
         {submitLabel}
       </button>
     </form>

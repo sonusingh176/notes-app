@@ -9,7 +9,7 @@ export default function ProfilePage() {
       <h2 className="text-xl font-bold text-[var(--text-primary)]">Profile & Settings</h2>
       <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] p-6 space-y-4">
         <div className="flex items-center gap-4">
-          <div className="h-16 w-16 rounded-full bg-[var(--accent)] flex items-center justify-center text-2xl font-bold text-white">
+          <div className="h-16 w-16 rounded-full bg-gradient-to-br from-[#f97316] to-[#fbbf24] shadow-[0_0_20px_-3px_rgba(249,115,22,0.4)] flex items-center justify-center text-2xl font-bold text-white">
             {user?.name?.charAt(0).toUpperCase()}
           </div>
           <div>

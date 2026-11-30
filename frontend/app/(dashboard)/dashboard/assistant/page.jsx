@@ -10,16 +10,16 @@ const now = () => new Date().toLocaleTimeString("en-GB");
 // stacked = reference ki right image (poori width, outline)
 const stackBtn =
   "w-full rounded-md border px-4 py-2 text-center text-sm font-medium transition disabled:opacity-50";
-const primaryBtn = `${stackBtn} border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white`;
+const primaryBtn = `${stackBtn} border-[#f59e0b] bg-gradient-to-r from-[#f97316] to-[#f59e0b] text-white hover:opacity-90 shadow-[0_0_15px_-3px_rgba(249,115,22,0.4)]`;
 const mutedBtn = `${stackBtn} border-[var(--border)] text-[var(--text-secondary)] hover:bg-white/5`;
 // pill = reference ki left image (chhote gol buttons)
 const pillBtn =
-  "rounded-md border border-[var(--accent)] px-3 py-1.5 text-sm text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-white";
+  "rounded-md border border-[#f59e0b]/40 bg-gradient-to-r from-[#f97316]/10 to-[#fbbf24]/10 px-3 py-1.5 text-sm text-[#fbbf24] transition hover:bg-[#f97316] hover:text-white";
 
 // bot ka gol avatar
 function Avatar() {
   return (
-    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--accent)]/20 text-base">
+    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#f59e0b]/30 bg-gradient-to-br from-[#f97316]/20 to-[#fbbf24]/20 text-base">
       🤖
     </div>
   );
@@ -140,7 +140,7 @@ export default function AssistantPage() {
   return (
     <div className="mx-auto flex h-[calc(100dvh-9rem)] max-w-xl flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-secondary)] shadow-lg">
       {/* header */}
-      <div className="flex items-center gap-3 bg-[var(--accent)] px-4 py-3 text-white">
+      <div className="flex items-center gap-3 bg-gradient-to-r from-[#f97316] to-[#f59e0b] px-4 py-3 text-white shadow-md">
         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-xl">🤖</div>
         <div>
           <p className="font-semibold leading-tight">Job Assistant</p>
@@ -153,7 +153,7 @@ export default function AssistantPage() {
         {messages.map((m, i) =>
           m.role === "user" ? (
             <div key={i} className="flex flex-col items-end">
-              <div className="max-w-[80%] rounded-2xl rounded-tr-sm bg-[var(--accent)] px-4 py-2 text-sm text-white">
+              <div className="max-w-[80%] rounded-2xl rounded-tr-sm bg-gradient-to-r from-[#f97316] to-[#ea580c] px-4 py-2 text-sm text-white shadow-sm">
                 {m.text}
               </div>
               <span className="mt-1 text-[11px] text-[var(--text-secondary)]">{m.time}</span>
@@ -219,13 +219,13 @@ export default function AssistantPage() {
           onChange={(e) => setInput(e.target.value)}
           maxLength={300}
           placeholder="Enter your message"
-          className="flex-1 border-b border-[var(--border)] bg-transparent py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
+          className="flex-1 border-b border-[var(--border)] bg-transparent py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#f97316]"
         />
         <button
           type="submit"
           disabled={loading || !input.trim()}
           aria-label="Send"
-          className="text-xl text-[var(--accent)] disabled:opacity-40"
+          className="text-xl text-[#f97316] disabled:opacity-40 hover:text-[#fbbf24] transition"
         >
           ➤
         </button>

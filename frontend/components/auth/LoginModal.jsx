@@ -76,9 +76,9 @@ export default function LoginModal({ openModal, setOpenModal,onSwitchToRegister 
 
         {/* Benefits — single compact row instead of 3 stacked lines */}
         <div className="mb-4 flex flex-wrap gap-x-3 gap-y-1 border-b border-gray-700 pb-3 text-xs text-gray-300">
-          <span>✔ Premium access</span>
-          <span>✔ Track progress</span>
-          <span>✔ Save favourites</span>
+          <span><span className="text-[#fbbf24]">✔</span> Premium access</span>
+          <span><span className="text-[#fbbf24]">✔</span> Track progress</span>
+          <span><span className="text-[#fbbf24]">✔</span> Save favourites</span>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-3">
@@ -90,7 +90,7 @@ export default function LoginModal({ openModal, setOpenModal,onSwitchToRegister 
               value={formData.email}
               onChange={handleChange}
               placeholder="you@example.com"
-              className="w-full rounded-lg border border-gray-600 bg-[#2b3242] px-4 py-2.5 outline-none focus:border-indigo-500"
+              className="w-full rounded-lg border border-gray-600 bg-[#2b3242] px-4 py-2.5 outline-none focus:border-[#f97316]"
             />
           </div>
 
@@ -102,7 +102,7 @@ export default function LoginModal({ openModal, setOpenModal,onSwitchToRegister 
               value={formData.password}
               onChange={handleChange}
               placeholder="Enter password"
-              className="w-full rounded-lg border border-gray-600 bg-[#2b3242] px-4 py-2.5 outline-none focus:border-indigo-500"
+              className="w-full rounded-lg border border-gray-600 bg-[#2b3242] px-4 py-2.5 outline-none focus:border-[#f97316]"
             />
           </div>
           {
@@ -115,7 +115,7 @@ export default function LoginModal({ openModal, setOpenModal,onSwitchToRegister 
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-gradient-to-r from-indigo-600 to-pink-600 py-2.5 font-semibold"
+            className="w-full rounded-lg bg-gradient-to-r from-[#f97316] to-[#fbbf24] py-2.5 font-semibold text-white shadow-[0_0_15px_-3px_rgba(249,115,22,0.4)] hover:opacity-95 transition"
           >
             {loading ? "Signing In..." : "Sign In"}
           </button>
@@ -123,12 +123,12 @@ export default function LoginModal({ openModal, setOpenModal,onSwitchToRegister 
 
         <p className="mt-4 text-center text-sm text-gray-400">
           Need an account?{" "}
-          <button onClick={onSwitchToRegister} className="text-white hover:underline">
+          <button onClick={onSwitchToRegister} className="text-[#fbbf24] hover:underline font-medium">
             Sign up
           </button>
         </p>
 
-        <button className="mt-1 w-full text-center text-sm text-blue-400 hover:underline">
+        <button className="mt-1 w-full text-center text-sm text-[#fbbf24] hover:underline">
           Forgot password?
         </button>
 

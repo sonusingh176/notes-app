@@ -13,7 +13,7 @@ function QuestionAccordion({ question }) {
         className="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-medium text-white hover:bg-white/5 transition"
       >
         <span>{question.questionText}</span>
-        <span className="ml-4 shrink-0 text-[#b480ff]">{open ? "▲" : "▼"}</span>
+        <span className="ml-4 shrink-0 text-[#f97316]">{open ? "▲" : "▼"}</span>
       </button>
 
       {open && (
@@ -70,7 +70,7 @@ function SubjectCard({ subject }) {
           {subject.questionCount !== undefined && (
             <span className="text-xs text-gray-400">{subject.questionCount} questions</span>
           )}
-          <span className="text-[#b480ff]">{expanded ? "▲" : "▼"}</span>
+          <span className="text-[#f97316]">{expanded ? "▲" : "▼"}</span>
         </div>
       </button>
 
@@ -107,7 +107,7 @@ export default function SubjectsSection() {
   return (
     <section className="mx-auto max-w-3xl px-4 py-16">
       <h2 className="mb-2 text-center text-3xl font-bold text-white">
-        Browse by <span className="text-[#b480ff]">Topic</span>
+        Browse by <span className="bg-gradient-to-r from-[#f97316] to-[#fbbf24] bg-clip-text text-transparent">Topic</span>
       </h2>
       <p className="mb-10 text-center text-sm text-gray-400">
         Click any topic to see all interview questions.
@@ -115,7 +115,7 @@ export default function SubjectsSection() {
 
       {loading ? (
         <div className="flex justify-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-white/10 border-t-[#b480ff]" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-white/10 border-t-[#f97316]" />
         </div>
       ) : subjects.length === 0 ? (
         <p className="text-center text-gray-400">No subjects added yet.</p>

@@ -32,10 +32,10 @@ const buildHistory = (msgs) =>
 
 // button styles: pill (welcome options) aur stacked (Confirm/Cancel), reference jaisa
 const pillBtn =
-  "rounded-md border border-[var(--accent)] px-3 py-1.5 text-xs text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-white";
+  "rounded-md border border-[#f59e0b]/40 bg-gradient-to-r from-[#f97316]/10 to-[#fbbf24]/10 px-3 py-1.5 text-xs text-[#fbbf24] transition hover:bg-[#f97316] hover:text-white";
 const stackBtn =
   "w-full rounded-md border px-4 py-2 text-center text-sm font-medium transition disabled:opacity-50";
-const confirmBtn = `${stackBtn} border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white`;
+const confirmBtn = `${stackBtn} border-[#f59e0b] bg-gradient-to-r from-[#f97316] to-[#f59e0b] text-white hover:opacity-90 shadow-[0_0_15px_-3px_rgba(249,115,22,0.4)]`;
 const cancelBtn = `${stackBtn} border-[var(--border)] text-[var(--text-secondary)] hover:bg-white/5`;
 
 // WHAT: AI ke proposal ka summary + Confirm/Cancel buttons (bubble ke andar).
@@ -167,11 +167,11 @@ export default function ChatbotWindow({ onClose }) {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-[60] flex h-[min(600px,calc(100vh-3rem))] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-secondary)] shadow-2xl">
+    <div className="fixed bottom-6 right-6 z-[60] flex h-[min(600px,calc(100vh-3rem))] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-[#f59e0b]/25 bg-[var(--bg-secondary)] shadow-2xl">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--bg-card)] px-4 py-3">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--accent)]/15 text-[var(--accent)]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#f59e0b]/25 bg-gradient-to-br from-[#f97316]/20 to-[#fbbf24]/15 text-[#fbbf24]">
             <Bot size={20} />
           </div>
           <div>
@@ -200,7 +200,7 @@ export default function ChatbotWindow({ onClose }) {
             <div
               className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-5 ${
                 item.role === "user"
-                  ? "rounded-br-md bg-[var(--accent)] text-white"
+                  ? "rounded-br-md bg-gradient-to-r from-[#f97316] to-[#ea580c] text-white shadow-sm"
                   : item.isError
                   ? "rounded-bl-md border border-red-500/40 bg-[var(--bg-card)] text-red-400"
                   : "rounded-bl-md border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]"
@@ -260,7 +260,7 @@ export default function ChatbotWindow({ onClose }) {
         onSubmit={handleSubmit}
         className="border-t border-[var(--border)] bg-[var(--bg-card)] p-3"
       >
-        <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] p-1.5">
+        <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] p-1.5 focus-within:border-[#f97316]">
           <input
             type="text"
             value={message}
@@ -273,7 +273,7 @@ export default function ChatbotWindow({ onClose }) {
           <button
             type="submit"
             aria-label="Send message"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-r from-[#f97316] to-[#f59e0b] text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 shadow-sm"
             disabled={!message.trim() || isLoading}
           >
             <Send size={17} />

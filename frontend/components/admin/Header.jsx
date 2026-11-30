@@ -43,7 +43,7 @@ export default function Header() {
               onClick={() => setOpen((prev) => !prev)}
               className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-white hover:bg-white/5 sm:gap-3"
             >
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#b480ff] text-sm font-semibold">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#f97316] to-[#fbbf24] text-sm font-semibold text-white shadow-[0_0_12px_rgba(249,115,22,0.35)]">
                 {user.name?.[0]?.toUpperCase() || "U"}
               </div>
 

@@ -68,7 +68,7 @@ export default function AppHeader() {
             {user?.role !== "super_admin" && (
               <button
                 onClick={handleTrackJob}
-                className="rounded-lg bg-gradient-to-r from-indigo-600 to-[#b480ff] px-4 py-1.5 text-sm font-semibold text-white"
+                className="rounded-lg bg-gradient-to-r from-[#f97316] to-[#fbbf24] px-4 py-1.5 text-sm font-semibold text-white shadow-[0_0_15px_-3px_rgba(249,115,22,0.4)] hover:opacity-90 transition"
               >
                 Track Job
               </button>

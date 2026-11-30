@@ -108,7 +108,7 @@ export function DataTable({
             value={search}
             onChange={(e) => { setSearch(e.target.value); if (!isServerSide) setCurrentPage(1); }}
             placeholder={searchPlaceholder}
-            className="w-full rounded-lg border border-white/10 bg-[#1b2231] py-2 pl-9 pr-8 text-sm text-white outline-none placeholder:text-gray-500 focus:border-[#b480ff]"
+            className="w-full rounded-lg border border-white/10 bg-[#1b2231] py-2 pl-9 pr-8 text-sm text-white outline-none placeholder:text-gray-500 focus:border-[#f97316]"
           />
           {search && (
             <button onClick={() => setSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white">

@@ -36,7 +36,7 @@ export default function AdminDashboardPage() {
   if (loading) {
     return (
       <div className="flex h-64 items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-white/10 border-t-[#b480ff]" />
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-white/10 border-t-[#f97316]" />
       </div>
     );
   }

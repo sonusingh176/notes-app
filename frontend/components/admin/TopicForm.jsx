@@ -51,7 +51,7 @@ export default function TopicForm({ initialData = {}, onSubmit, submitLabel = "S
           onChange={handleChange("name")}
           required
           placeholder="e.g. JavaScript"
-          className="w-full rounded-lg border border-white/10 bg-[#1b2231] px-4 py-2.5 text-white outline-none focus:border-[#b480ff]"
+          className="w-full rounded-lg border border-white/10 bg-[#1b2231] px-4 py-2.5 text-white outline-none focus:border-[#f97316]"
         />
       </div>
 
@@ -63,7 +63,7 @@ export default function TopicForm({ initialData = {}, onSubmit, submitLabel = "S
           onChange={handleChange("slug")}
           required
           placeholder="e.g. javascript"
-          className="w-full rounded-lg border border-white/10 bg-[#1b2231] px-4 py-2.5 text-white outline-none focus:border-[#b480ff]"
+          className="w-full rounded-lg border border-white/10 bg-[#1b2231] px-4 py-2.5 text-white outline-none focus:border-[#f97316]"
         />
         <p className="mt-1 text-xs text-gray-500">Auto-generated from title, but you can edit it.</p>
       </div>
@@ -75,7 +75,7 @@ export default function TopicForm({ initialData = {}, onSubmit, submitLabel = "S
           value={form.icon}
           onChange={handleChange("icon")}
           placeholder="📁"
-          className="w-24 rounded-lg border border-white/10 bg-[#1b2231] px-4 py-2.5 text-center text-xl outline-none focus:border-[#b480ff]"
+          className="w-24 rounded-lg border border-white/10 bg-[#1b2231] px-4 py-2.5 text-center text-xl outline-none focus:border-[#f97316]"
         />
       </div>
 
@@ -86,13 +86,13 @@ export default function TopicForm({ initialData = {}, onSubmit, submitLabel = "S
           onChange={handleChange("description")}
           rows={4}
           placeholder="Short description of this topic..."
-          className="w-full rounded-lg border border-white/10 bg-[#1b2231] px-4 py-2.5 text-white outline-none focus:border-[#b480ff]"
+          className="w-full rounded-lg border border-white/10 bg-[#1b2231] px-4 py-2.5 text-white outline-none focus:border-[#f97316]"
         />
       </div>
 
       <button
         type="submit"
-        className="rounded-lg bg-gradient-to-r from-indigo-600 to-[#b480ff] px-6 py-2.5 font-semibold text-white"
+        className="rounded-lg bg-gradient-to-r from-[#f97316] to-[#fbbf24] px-6 py-2.5 font-semibold text-white shadow-[0_0_15px_-3px_rgba(249,115,22,0.4)] hover:opacity-95 transition"
       >
         {submitLabel}
       </button>
