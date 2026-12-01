@@ -43,7 +43,7 @@ const [form, setForm] = useState({
           value={form.topicId}
           onChange={handleChange("topicId")}
           required
-          className="w-full rounded-lg border border-white/10 bg-[#1b2231] px-4 py-2.5 text-white outline-none focus:border-[#b480ff]"
+          className="w-full rounded-lg border border-white/10 bg-[#1b2231] px-4 py-2.5 text-white outline-none focus:border-[#f97316]"
         >
        <option value="">-- Select Subject --</option>
 {subjects.map((s) => (
@@ -60,7 +60,7 @@ onChange={handleChange("questionText")}
           required
           rows={2}
           placeholder="e.g. What is a closure in JavaScript?"
-          className="w-full rounded-lg border border-white/10 bg-[#1b2231] px-4 py-2.5 text-white outline-none focus:border-[#b480ff]"
+          className="w-full rounded-lg border border-white/10 bg-[#1b2231] px-4 py-2.5 text-white outline-none focus:border-[#f97316]"
         />
       </div>
 
@@ -72,14 +72,14 @@ onChange={handleChange("questionText")}
           required
           rows={5}
           placeholder="Write the answer here..."
-          className="w-full rounded-lg border border-white/10 bg-[#1b2231] px-4 py-2.5 text-white outline-none focus:border-[#b480ff]"
+          className="w-full rounded-lg border border-white/10 bg-[#1b2231] px-4 py-2.5 text-white outline-none focus:border-[#f97316]"
         />
       </div>
 
 
       <button
         type="submit"
-        className="rounded-lg bg-gradient-to-r from-indigo-600 to-[#b480ff] px-6 py-2.5 font-semibold text-white"
+        className="rounded-lg bg-gradient-to-r from-[#f97316] to-[#fbbf24] px-6 py-2.5 font-semibold text-white shadow-[0_0_15px_-3px_rgba(249,115,22,0.4)] hover:opacity-95 transition"
       >
         {submitLabel}
       </button>

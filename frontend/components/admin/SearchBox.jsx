@@ -14,7 +14,7 @@ export default function SearchBox({ value, onChange, placeholder = "Search..." }
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-lg border border-white/10 bg-[#1b2231] py-2 pl-9 pr-3 text-sm text-white outline-none placeholder:text-gray-500 focus:border-[#b480ff]"
+        className="w-full rounded-lg border border-white/10 bg-[#1b2231] py-2 pl-9 pr-3 text-sm text-white outline-none placeholder:text-gray-500 focus:border-[#f97316]"
       />
     </div>
   );

@@ -22,7 +22,7 @@ export default function Sidebar() {
     <aside className="flex h-screen w-64 flex-col border-r border-white/10 bg-[#0f1524] text-white">
       <div className="px-6 py-6">
         <h1 className="text-lg font-bold text-white">
-          Interview<span className="text-[#b480ff]">Admin</span>
+          Interview<span className="bg-gradient-to-r from-[#f97316] to-[#fbbf24] bg-clip-text text-transparent font-extrabold">Admin</span>
         </h1>
       </div>
 
@@ -39,7 +39,7 @@ export default function Sidebar() {
               href={item.href}
               className={`flex items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium transition ${
                 isActive
-                  ? "bg-[#b480ff]/15 text-[#b480ff]"
+                  ? "border border-[#f59e0b]/30 bg-gradient-to-r from-[#f97316]/20 to-[#fbbf24]/15 text-[#fbbf24] shadow-[0_0_15px_-3px_rgba(249,115,22,0.3)]"
                   : "text-gray-400 hover:bg-white/5 hover:text-white"
               }`}
             >

@@ -55,7 +55,7 @@ export default function RegistrationModal({ openModal, setOpenModal }) {
             <input
               type="text" name="name" value={formData.name} onChange={handleChange}
               placeholder="Enter your name"
-              className="w-full rounded-lg border border-gray-600 bg-[#2b3242] px-4 py-2.5 outline-none focus:border-indigo-500"
+              className="w-full rounded-lg border border-gray-600 bg-[#2b3242] px-4 py-2.5 outline-none focus:border-[#f97316]"
             />
           </div>
           <div>
@@ -63,7 +63,7 @@ export default function RegistrationModal({ openModal, setOpenModal }) {
             <input
               type="email" name="email" value={formData.email} onChange={handleChange}
               placeholder="you@example.com"
-              className="w-full rounded-lg border border-gray-600 bg-[#2b3242] px-4 py-2.5 outline-none focus:border-indigo-500"
+              className="w-full rounded-lg border border-gray-600 bg-[#2b3242] px-4 py-2.5 outline-none focus:border-[#f97316]"
             />
           </div>
           <div>
@@ -71,7 +71,7 @@ export default function RegistrationModal({ openModal, setOpenModal }) {
             <input
               type="password" name="password" value={formData.password} onChange={handleChange}
               placeholder="Enter password"
-              className="w-full rounded-lg border border-gray-600 bg-[#2b3242] px-4 py-2.5 outline-none focus:border-indigo-500"
+              className="w-full rounded-lg border border-gray-600 bg-[#2b3242] px-4 py-2.5 outline-none focus:border-[#f97316]"
             />
           </div>
 
@@ -79,7 +79,7 @@ export default function RegistrationModal({ openModal, setOpenModal }) {
 
           <button
             type="submit" disabled={loading}
-            className="w-full rounded-lg bg-gradient-to-r from-indigo-600 to-pink-600 py-2.5 font-semibold"
+            className="w-full rounded-lg bg-gradient-to-r from-[#f97316] to-[#fbbf24] py-2.5 font-semibold text-white shadow-[0_0_15px_-3px_rgba(249,115,22,0.4)] hover:opacity-95 transition"
           >
             {loading ? "Signing Up..." : "Sign Up"}
           </button>

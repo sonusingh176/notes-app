@@ -22,7 +22,7 @@ export default function AdminLayout({ children }) {
   if (loading) {
     return (
       <div className="flex h-screen items-center justify-center bg-[#0b0f1a]">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-white/10 border-t-[#b480ff]" />
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-white/10 border-t-[#f97316]" />
       </div>
     );
   }

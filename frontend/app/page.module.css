@@ -72,9 +72,10 @@
 }
 
 .registerBtn {
-  background: #b480ff;
+  background: linear-gradient(135deg, #f97316, #f59e0b);
   color: white;
   border: none;
+  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
 }
 
 .registerBtn:hover {
@@ -249,8 +250,9 @@
 
   border-radius: 50%;
 
-  background: linear-gradient(135deg, #6366f1, #b480ff);
+  background: linear-gradient(135deg, #f97316, #fbbf24);
   color: white;
+  box-shadow: 0 2px 10px rgba(249, 115, 22, 0.35);
 
   display: flex;
   align-items: center;
@@ -391,7 +393,9 @@
 }
 
 .title span {
-  color: #b480ff;
+  background: linear-gradient(to right, #f97316, #fbbf24);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .description {
@@ -460,8 +464,8 @@
 }
 
 .active {
-  border-color: #7c3aed;
-  color: #7c3aed;
+  border-color: #f97316;
+  color: #f97316;
   font-weight: bold;
 }
 
@@ -482,7 +486,7 @@
 }
 
 .buttons span:hover {
-  background: #b480ff;
+  background: linear-gradient(135deg, #f97316, #f59e0b);
   color: white;
 }
 

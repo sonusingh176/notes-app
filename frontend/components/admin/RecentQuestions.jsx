@@ -13,7 +13,7 @@ export default function RecentQuestions({ questions }) {
     <div className="rounded-xl border border-white/10 bg-[#1b2231] p-5">
       <div className="mb-4 flex items-center justify-between">
         <h3 className="font-semibold text-white">Recent Questions</h3>
-        <Link href="/admin/questions" className="text-sm text-[#b480ff] hover:underline">
+        <Link href="/admin/questions" className="text-sm text-[#fbbf24] hover:underline">
           View all
         </Link>
       </div>

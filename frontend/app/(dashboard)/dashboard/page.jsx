@@ -7,7 +7,7 @@ import { jobApi } from "@/lib/api";
 const statusColors = {
   applied: "bg-blue-500/15 text-blue-400",
   interview_scheduled: "bg-yellow-500/15 text-yellow-400",
-  interview_completed: "bg-purple-500/15 text-purple-400",
+  interview_completed: "bg-amber-500/15 text-amber-400",
   offered: "bg-green-500/15 text-green-400",
   rejected: "bg-red-500/15 text-red-400",
   withdrawn: "bg-gray-500/15 text-gray-400",
@@ -79,7 +79,7 @@ export default function DashboardPage() {
             <p className="text-sm text-[var(--text-secondary)]">No applications yet.</p>
             <Link
               href="/dashboard/jobs/create"
-              className="mt-3 inline-block rounded-lg bg-gradient-to-r from-indigo-600 to-[var(--accent)] px-4 py-2 text-sm font-semibold text-white"
+              className="mt-3 inline-block rounded-lg bg-gradient-to-r from-[#f97316] to-[#fbbf24] px-4 py-2 text-sm font-semibold text-white shadow-[0_0_15px_-3px_rgba(249,115,22,0.4)] hover:opacity-95 transition"
             >
               + Add First Application
             </Link>

@@ -42,7 +42,7 @@ export default function SubjectPage() {
         <SearchBox value={search} onChange={setSearch} placeholder="Search subjects..." />
         <Link
           href="/admin/subject/create"
-          className="shrink-0 rounded-lg bg-gradient-to-r from-indigo-600 to-[#b480ff] px-5 py-2.5 text-sm font-semibold text-white"
+          className="shrink-0 rounded-lg bg-gradient-to-r from-[#f97316] to-[#fbbf24] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_15px_-3px_rgba(249,115,22,0.4)] hover:opacity-95 transition"
         >
           + New Subject
         </Link>

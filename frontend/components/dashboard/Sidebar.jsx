@@ -23,7 +23,7 @@ export default function Sidebar({ open, onClose }) {
       `}>
         <div className="px-6 py-5 border-b border-[var(--border)]">
           <h1 className="font-bold text-lg text-[var(--text-primary)]">
-            Job<span className="text-[var(--accent)]">Tracker</span>
+            Job<span className="bg-gradient-to-r from-[#f97316] to-[#fbbf24] bg-clip-text text-transparent font-extrabold">Tracker</span>
           </h1>
         </div>
         <nav className="flex-1 space-y-1 px-3 py-4">
@@ -38,7 +38,7 @@ export default function Sidebar({ open, onClose }) {
                 onClick={onClose}
                 className={`flex items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium transition ${
                   isActive
-                    ? "bg-[var(--accent)]/15 text-[var(--accent)]"
+                    ? "border border-[#f59e0b]/30 bg-gradient-to-r from-[#f97316]/20 to-[#fbbf24]/15 text-[#fbbf24] shadow-[0_0_15px_-3px_rgba(249,115,22,0.3)]"
                     : "text-[var(--text-secondary)] hover:bg-white/5 hover:text-[var(--text-primary)]"
                 }`}
               >

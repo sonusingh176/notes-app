@@ -33,7 +33,7 @@ export default function DashboardHeader({ onMenuClick }) {
 
         <div className="relative">
           <button onClick={() => setDropdown((p) => !p)} className="flex items-center gap-2">
-            <div className="h-9 w-9 rounded-full bg-[var(--accent)] flex items-center justify-center text-sm font-bold text-white">
+            <div className="h-9 w-9 rounded-full bg-gradient-to-br from-[#f97316] to-[#fbbf24] flex items-center justify-center text-sm font-bold text-white shadow-[0_0_12px_rgba(249,115,22,0.35)]">
               {user?.name?.charAt(0).toUpperCase()}
             </div>
             <span className="hidden sm:block text-sm text-[var(--text-primary)]">{user?.name}</span>
