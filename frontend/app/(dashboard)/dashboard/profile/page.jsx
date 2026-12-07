@@ -109,7 +109,6 @@ export default function ProfilePage() {
   
   const [form, setForm] = useState(EMPTY_FORM);
 
-
    // 1.load profile details (GET /api/profile)
   useEffect(()=>{
     let active=true;
@@ -141,13 +140,14 @@ export default function ProfilePage() {
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    setResumeFile(file);
     setSelectedFileName(file.name);
     setStatusMessage(`Selected "${file.name}". Click "Extract & Auto-Fill" to fill form.`);
   };
 
   // UI-only auto-fill preview (baad mein yahan POST /api/profile/resume connect hoga)
   const handleExtractAndFill = async() => {
-    if (!selectedFileName) {
+    if (!resumeFile) {
       setStatusMessage("Please select a PDF resume first.");
       return;
     }
@@ -187,6 +187,7 @@ export default function ProfilePage() {
 
   const handleClearManual = () => {
     setSelectedFileName("");
+    setResumeFile(null);
     setForm({
       fullName: "",
       email: "",
@@ -270,6 +271,8 @@ export default function ProfilePage() {
   const handleFormSubmit = (e) => {
     e.preventDefault();
     setStatusMessage("UI preview ready: Profile data looks good to submit.");
+
+ 
   };
 
   const inputClass =

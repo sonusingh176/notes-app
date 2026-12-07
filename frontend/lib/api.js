@@ -78,7 +78,9 @@ export const profileApi={
       headers: { "Content-Type": "multipart/form-data" },
     }),
  
-
+  // profile save/update karne ke liye (PUT /api/profile)
+  // WHY { draft: data }: backend ka saveProfile controller fields `req.body.draft` se padhta hai
+  saveProfile: (data) => client.put("/profile", { draft: data }),
 };
 
 
