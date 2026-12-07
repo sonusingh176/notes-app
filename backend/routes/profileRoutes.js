@@ -1,6 +1,6 @@
 import express from "express";
-import { uploadResume as uploadResumeController, getProfile, saveProfile } from "../controllers/profileController.js";
-import { uploadResume } from "../middleware/uploadResume.js";
+import { uploadResume , getProfile, saveProfile } from "../controllers/profileController.js";
+import { uploadResumeMiddleware } from "../middleware/uploadResume.js";
 import { authenticate } from "../middleware/auth.js";
 
 
@@ -8,6 +8,6 @@ const router= express.Router();
 
 router.get("/", authenticate, getProfile);
 router.put("/", authenticate, saveProfile);
-router.post("/resume",authenticate,uploadResume,uploadResumeController);
+router.post("/upload-resume",authenticate,uploadResumeMiddleware,uploadResume);
 
 export default router;

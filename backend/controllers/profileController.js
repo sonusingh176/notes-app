@@ -14,6 +14,7 @@ const MAX_RESUME_CHARS = 12000;
 // Upload the resume and return its basic information
 const uploadResume = async (req, res, next)=>{
 
+    console.log(req.body)
     try {
         // Check whether the user uploaded a file.
       if(!req.file){

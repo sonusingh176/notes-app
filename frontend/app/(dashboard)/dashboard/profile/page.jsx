@@ -1,40 +1,3 @@
-// "use client";
-// import { useAuth } from "@/context/AuthContext";
-
-// export default function ProfilePage() {
-//   const { user } = useAuth();
-
-//   return (
-//     <div className="max-w-md space-y-6">
-//       <h2 className="text-xl font-bold text-[var(--text-primary)]">Profile & Settings</h2>
-//       <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] p-6 space-y-4">
-//         <div className="flex items-center gap-4">
-//           <div className="h-16 w-16 rounded-full bg-[var(--accent)] flex items-center justify-center text-2xl font-bold text-white">
-//             {user?.name?.charAt(0).toUpperCase()}
-//           </div>
-//           <div>
-//             <p className="text-lg font-semibold text-[var(--text-primary)]">{user?.name}</p>
-//             <p className="text-sm text-[var(--text-secondary)]">{user?.role?.name}</p>
-//           </div>
-//         </div>
-//         <hr className="border-[var(--border)]" />
-//         <div className="space-y-3">
-//           <div>
-//             <p className="text-xs uppercase text-[var(--text-secondary)] mb-1">Email</p>
-//             <p className="text-sm text-[var(--text-primary)]">{user?.email}</p>
-//           </div>
-//           <div>
-//             <p className="text-xs uppercase text-[var(--text-secondary)] mb-1">Member Since</p>
-//             <p className="text-sm text-[var(--text-primary)]">
-//               {user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : "—"}
-//             </p>
-//           </div>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// }
-
 "use client";
 import { useAuth } from "@/context/AuthContext";
 import { profileApi } from "@/lib/api";
@@ -132,47 +95,13 @@ function mapDataToForm(source) {
   };
 }
 
-// Sirf UI preview ke liye sample auto-fill data (network call nahi)
-const SAMPLE_AUTOFILL_DRAFT = {
-  fullName: "Sonu Kumar Singh",
-  email: "sonusingh82601@gmail.com",
-  phone: "+91-9771010903",
-  location: "Indore, India",
-  headline: "Full Stack Developer",
-  summary:
-    "Full stack developer building scalable web applications with React, Next.js, Node.js, and relational/document databases.",
-  links: {
-    linkedin: "https://linkedin.com/in/sonu-kr",
-    github: "https://github.com/example",
-    portfolio: "https://example.com",
-  },
-  skillsText: "JavaScript, React.js, Next.js, Node.js, Express.js, MySQL",
-  experience: [
-    {
-      company: "Votive Technology",
-      role: "Full-Stack Web Developer",
-      startDate: "2025-07",
-      endDate: "",
-      isCurrent: true,
-      description: "Working on ERP, e-commerce, and ticketing platforms.",
-      technologiesText: "Next.js, Node.js, MySQL",
-    },
-  ],
-  education: [
-    {
-      institution: "CIMAGE College, Patna",
-      degree: "BCA",
-      fieldOfStudy: "Computer Applications",
-      startYear: "2012",
-      endYear: "2015",
-    },
-  ],
-};
 
 export default function ProfilePage() {
   const { user } = useAuth();
   const [loading, setLoading] = useState(true);
+  const [extracting, setExtracting] = useState(false);
   
+   const [resumeFile, setResumeFile] = useState(null);
   const [selectedFileName, setSelectedFileName] = useState("");
   const [statusMessage, setStatusMessage] = useState("");
 
@@ -217,13 +146,43 @@ export default function ProfilePage() {
   };
 
   // UI-only auto-fill preview (baad mein yahan POST /api/profile/resume connect hoga)
-  const handleAutoFillPreview = () => {
+  const handleExtractAndFill = async() => {
     if (!selectedFileName) {
       setStatusMessage("Please select a PDF resume first.");
       return;
     }
-    setForm(SAMPLE_AUTOFILL_DRAFT);
-    setStatusMessage("Form auto-filled from resume preview. Review or edit manually before saving.");
+
+    setExtracting(true);
+    setStatusMessage("");
+
+    try {
+      const formData = new FormData();
+      formData.append("resume",resumeFile)
+
+      const res= await profileApi.uploadResume(formData);
+      console.log(res,"extracted data")
+      const mapped= mapDataToForm(res?.draft);
+
+      if(!mapped){
+        setStatusMessage("Could not extract profile fields from resume");
+        return;
+      }
+
+      setForm((prev)=>({
+        ...mapped,
+        email:mapped.email || prev.email,
+      }));
+
+      setStatusMessage(
+        "Form auto-filled from resume preview. Review or edit manually before saving."
+      );
+    } catch (err) {
+     console.error(err);
+      setStatusMessage(err?.message || "Failed to extract data from resume.");
+    } finally {
+      setExtracting(false);
+    }
+
   };
 
   const handleClearManual = () => {
@@ -391,7 +350,7 @@ export default function ProfilePage() {
 
           <button
             type="button"
-            onClick={handleAutoFillPreview}
+            onClick={handleExtractAndFill}
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f97316] to-[#f59e0b] px-5 py-3 text-sm font-semibold text-[#0b0f19] shadow-[0_0_24px_-6px_rgba(249,115,22,0.65)] transition hover:brightness-110"
           >
             <Sparkles size={16} />
