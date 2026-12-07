@@ -72,6 +72,13 @@ export const authApi = {
 
 export const profileApi={
   getProfile:()=>client.get("/profile"),
+
+  uploadResume: (formData) =>
+    client.post("/profile/upload-resume", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    }),
+ 
+
 };
 
 
