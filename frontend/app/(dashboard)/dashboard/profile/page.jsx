@@ -1,5 +1,5 @@
 "use client";
-import { useAuth } from "@/context/AuthContext";
+
 import { profileApi } from "@/lib/api";
 
 import { useEffect, useState } from "react";
@@ -71,57 +71,150 @@ function mapDataToForm(source) {
     experience:
       Array.isArray(source.experience) && source.experience.length > 0
         ? source.experience.map((exp) => ({
-            company: exp.company || "",
-            role: exp.role || "",
-            startDate: exp.startDate || "",
-            endDate: exp.endDate || "",
-            isCurrent: Boolean(exp.isCurrent),
-            description: exp.description || "",
-            technologiesText: Array.isArray(exp.technologies)
-              ? exp.technologies.join(", ")
-              : "",
-          }))
+          company: exp.company || "",
+          role: exp.role || "",
+          startDate: exp.startDate || "",
+          endDate: exp.endDate || "",
+          isCurrent: Boolean(exp.isCurrent),
+          description: exp.description || "",
+          technologiesText: Array.isArray(exp.technologies)
+            ? exp.technologies.join(", ")
+            : "",
+        }))
         : [{ ...EMPTY_EXPERIENCE }],
     education:
       Array.isArray(source.education) && source.education.length > 0
         ? source.education.map((edu) => ({
-            institution: edu.institution || "",
-            degree: edu.degree || "",
-            fieldOfStudy: edu.fieldOfStudy || "",
-            startYear: edu.startYear ?? "",
-            endYear: edu.endYear ?? "",
-          }))
+          institution: edu.institution || "",
+          degree: edu.degree || "",
+          fieldOfStudy: edu.fieldOfStudy || "",
+          startYear: edu.startYear ?? "",
+          endYear: edu.endYear ?? "",
+        }))
         : [{ ...EMPTY_EDUCATION }],
+  };
+}
+
+// ============================================================
+// SAVE KE HELPERS (component ke bahar)
+// ============================================================
+// WHY bahar: ye "pure" functions hain, jo sirf input leke output dete hain aur
+// React state se unka koi lena-dena nahi. Isse component chhota rehta hai aur
+// inhe alag se test karna bhi aasan hota hai.
+
+// ------------------------------------------------------------
+// "React, Node.js, React" -> ["React", "Node.js"]
+// WHAT: comma wale text ko list banata hai.
+// WHY:  form me skills ek text box me likhte hain, par backend ko array chahiye.
+//       Pehle ye code skills aur technologies dono me alag-alag likha tha,
+//       ab ek hi jagah hai (DRY: Don't Repeat Yourself).
+// ------------------------------------------------------------
+function textToList(text) {
+  const items = text
+    .split(",") // comma par todo
+    .map((item) => item.trim()) // aage-peeche ke space hatao
+    .filter(Boolean); // khaali items hatao (jaise "React,,Node")
+
+  // WHY Set: Set me ek value sirf ek baar rehti hai, isse duplicate hat jaate hain
+  return [...new Set(items)];
+}
+
+// ------------------------------------------------------------
+// "2021" -> 2021 aur "" -> undefined
+// WHAT: year ke text ko number banata hai.
+// WHY:  input se text aata hai, par backend me year number hai.
+//       undefined bhejne se JSON me wo field jaati hi nahi (khaali save nahi hoti).
+// ------------------------------------------------------------
+function toYear(value) {
+  if (value === "" || value === null || value === undefined) return undefined;
+
+  const year = Number(value);
+  return Number.isNaN(year) ? undefined : year; // "abc" jaisi galat value ho to bhi undefined
+}
+
+// ------------------------------------------------------------
+// WHAT: form ke data ko backend ke format me badalta hai.
+// WHY:  form aur backend ka shape alag hai:
+//         - skills: form me text, backend me array
+//         - years: form me text, backend me number
+//         - dates: khaali "" ki jagah field hi nahi bhejni chahiye
+// ------------------------------------------------------------
+function mapFormToPayload(form) {
+  return {
+    // trim() = aage-peeche ke extra space hatata hai
+    fullName: form.fullName.trim(),
+    email: form.email.trim(),
+    phone: form.phone.trim(),
+    location: form.location.trim(),
+    headline: form.headline.trim(),
+    summary: form.summary.trim(),
+
+    links: {
+      linkedin: form.links.linkedin.trim(),
+      github: form.links.github.trim(),
+      portfolio: form.links.portfolio.trim(),
+    },
+
+    skills: textToList(form.skillsText),
+
+    // Experience:
+    // filter = bilkul khaali row (default row) mat bhejo.
+    // WHY "company || role || description" (sirf company nahi): agar user ne role
+    //   likha par company bhoolgaya, to row chupchap gayab nahi honi chahiye.
+    //   Row bhejte hain, backend "Company is required" bol dega, user ko dikh jayega.
+    experience: form.experience
+      .filter((exp) => exp.company.trim() || exp.role.trim() || exp.description.trim())
+      .map((exp) => ({
+        company: exp.company.trim(),
+        role: exp.role.trim(),
+        startDate: exp.startDate || undefined, // khaali date bhejo hi mat
+        // "Currently working" tick ho to end date nahi hoti
+        endDate: exp.isCurrent ? undefined : exp.endDate || undefined,
+        isCurrent: Boolean(exp.isCurrent),
+        description: exp.description.trim(),
+        technologies: textToList(exp.technologiesText),
+      })),
+
+    // Education: wahi logic, khaali row nahi bhejni
+    education: form.education
+      .filter((edu) => edu.institution.trim() || edu.degree.trim() || edu.fieldOfStudy.trim())
+      .map((edu) => ({
+        institution: edu.institution.trim(),
+        degree: edu.degree.trim(),
+        fieldOfStudy: edu.fieldOfStudy.trim(),
+        startYear: toYear(edu.startYear),
+        endYear: toYear(edu.endYear),
+      })),
   };
 }
 
 
 export default function ProfilePage() {
-  const { user } = useAuth();
+
   const [loading, setLoading] = useState(true);
   const [extracting, setExtracting] = useState(false);
-  
-   const [resumeFile, setResumeFile] = useState(null);
+
+  const [resumeFile, setResumeFile] = useState(null);
   const [selectedFileName, setSelectedFileName] = useState("");
   const [statusMessage, setStatusMessage] = useState("");
 
-  const [data,setData] =useState([]);
-  
+  const [saving, setSaving] = useState(false);
+
   const [form, setForm] = useState(EMPTY_FORM);
 
-   // 1.load profile details (GET /api/profile)
-  useEffect(()=>{
-    let active=true;
+  // 1.load profile details (GET /api/profile)
+  useEffect(() => {
+    let active = true;
 
     profileApi.getProfile()
-        .then((res)=>{
-          if (!active) return;
-          const mapped = mapDataToForm(res?.profile);
-          if (mapped) {
+      .then((res) => {
+        if (!active) return;
+        const mapped = mapDataToForm(res?.profile);
+        if (mapped) {
           setForm(mapped);
         }
-        })
-       .catch((err) => {
+      })
+      .catch((err) => {
         console.error(err);
         if (active) setStatusMessage("Saved profile load karne mein problem aayi.");
       })
@@ -129,11 +222,11 @@ export default function ProfilePage() {
         if (active) setLoading(false);
       });
 
-        return () => {
+    return () => {
       active = false;
     };
 
-  },[])
+  }, [])
 
 
 
@@ -146,7 +239,7 @@ export default function ProfilePage() {
   };
 
   // UI-only auto-fill preview (baad mein yahan POST /api/profile/resume connect hoga)
-  const handleExtractAndFill = async() => {
+  const handleExtractAndFill = async () => {
     if (!resumeFile) {
       setStatusMessage("Please select a PDF resume first.");
       return;
@@ -157,27 +250,27 @@ export default function ProfilePage() {
 
     try {
       const formData = new FormData();
-      formData.append("resume",resumeFile)
+      formData.append("resume", resumeFile)
 
-      const res= await profileApi.uploadResume(formData);
-      console.log(res,"extracted data")
-      const mapped= mapDataToForm(res?.draft);
+      const res = await profileApi.uploadResume(formData);
 
-      if(!mapped){
+      const mapped = mapDataToForm(res?.draft);
+
+      if (!mapped) {
         setStatusMessage("Could not extract profile fields from resume");
         return;
       }
 
-      setForm((prev)=>({
+      setForm((prev) => ({
         ...mapped,
-        email:mapped.email || prev.email,
+        email: mapped.email || prev.email,
       }));
 
       setStatusMessage(
         "Form auto-filled from resume preview. Review or edit manually before saving."
       );
     } catch (err) {
-     console.error(err);
+      console.error(err);
       setStatusMessage(err?.message || "Failed to extract data from resume.");
     } finally {
       setExtracting(false);
@@ -188,18 +281,7 @@ export default function ProfilePage() {
   const handleClearManual = () => {
     setSelectedFileName("");
     setResumeFile(null);
-    setForm({
-      fullName: "",
-      email: "",
-      phone: "",
-      location: "",
-      headline: "",
-      summary: "",
-      links: { linkedin: "", github: "", portfolio: "" },
-      skillsText: "",
-      experience: [{ ...EMPTY_EXPERIENCE }],
-      education: [{ ...EMPTY_EDUCATION }],
-    });
+    setForm(EMPTY_FORM);
     setStatusMessage("Cleared form for manual entry.");
   };
 
@@ -268,11 +350,34 @@ export default function ProfilePage() {
     }));
   };
 
-  const handleFormSubmit = (e) => {
-    e.preventDefault();
-    setStatusMessage("UI preview ready: Profile data looks good to submit.");
+  // WHAT: "Save Profile" dabane par form ko backend me save karta hai.
+  const handleFormSubmit = async (e) => {
+    e.preventDefault(); // WHY: warna browser page reload kar deta hai
+    setSaving(true); // button "Saving..." dikhaye aur dobara dab na sake
+    setStatusMessage("");
 
- 
+    try {
+      // 1. form ko backend ke format me badlo (upar wale helpers)
+      const payload = mapFormToPayload(form);
+
+      // 2. backend ko bhejo (PUT /api/profile)
+      const res = await profileApi.saveProfile(payload);
+
+      // 3. backend ne jo saved profile bheja wahi form me dikhao.
+      //    WHY: isse form hamesha DB jaisa dikhta hai (jaise trim ya duplicate
+      //    hatne ke baad ka final data).
+      if (res?.profile) {
+        setForm(mapDataToForm(res.profile));
+      }
+
+      setStatusMessage(res?.message || "Profile saved successfully.");
+    } catch (err) {
+      console.error(err);
+      setStatusMessage(err?.message || "Profile save karne mein problem aayi.");
+    } finally {
+      // WHY finally: success ho ya error, button wapas chalu hona chahiye
+      setSaving(false);
+    }
   };
 
   const inputClass =
@@ -287,7 +392,7 @@ export default function ProfilePage() {
       </section>
     );
   }
-  
+
   return (
     <section className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Page Header */}
@@ -354,10 +459,11 @@ export default function ProfilePage() {
           <button
             type="button"
             onClick={handleExtractAndFill}
+            disabled={extracting}
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f97316] to-[#f59e0b] px-5 py-3 text-sm font-semibold text-[#0b0f19] shadow-[0_0_24px_-6px_rgba(249,115,22,0.65)] transition hover:brightness-110"
           >
             <Sparkles size={16} />
-            Extract & Auto-Fill
+            {extracting ? "Extracting..." : "Extract & Auto-Fill"}   {/* label badlo */}
           </button>
         </div>
 
@@ -740,10 +846,11 @@ export default function ProfilePage() {
         <div className="flex justify-end">
           <button
             type="submit"
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#f97316] to-[#f59e0b] px-6 py-3 text-sm font-semibold text-[#0b0f19] shadow-[0_0_24px_-6px_rgba(249,115,22,0.65)] transition hover:brightness-110"
+            disabled={saving}
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#f97316] to-[#f59e0b] px-6 py-3 text-sm font-semibold text-[#0b0f19] shadow-[0_0_24px_-6px_rgba(249,115,22,0.65)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Save size={17} />
-            Save Profile
+            {saving ? "Saving..." : "Save Profile"}
           </button>
         </div>
       </form>
