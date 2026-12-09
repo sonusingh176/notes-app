@@ -14,7 +14,6 @@ const MAX_RESUME_CHARS = 12000;
 // Upload the resume and return its basic information
 const uploadResume = async (req, res, next)=>{
 
-    console.log(req.body)
     try {
         // Check whether the user uploaded a file.
       if(!req.file){
@@ -42,7 +41,6 @@ const uploadResume = async (req, res, next)=>{
     // LLM se structured profile data nikaalo aur form ke liye sanitize karo
     const rawProfile = await extractProfileFromText(boundedText);
     const draft = sanitizeResumeDraft(rawProfile);
-
 
 
     // Return information about the uploaded file.
@@ -80,52 +78,6 @@ const getProfile = async(req, res, next)=>{
 }
 
 const saveProfile =async(req,res,next)=>{
-
-console.log(req.body)
-/*
-
-{
-  draft: {
-    fullName: 'SONU KUMAR SINGH',
-    phone: '+91-9771010903',
-    location: '',
-    headline: 'Full Stack Developer',
-    summary: 'Result-oriented Full Stack Developer with 3+ years of experience building responsive, scalable web applications using Laravel, Node.js, Next.js, React.js, and MySQL. Delivered end-to-end e-commerce platforms, SaaS-based ERP systems, and CRM solutions. Skilled in REST API design, role-based access control, real-time features, and cloud deployments.',
-    links: {
-      linkedin: 'https://linkedin.com/in/sonu-kr',
-      github: '',
-      portfolio: ''
-    },
-    skills: [
-      'HTML',
-      'CSS',
-      'JavaScript',
-      'React.js',
-      'Next.js',
-      'Node.js',
-      'Express.js',
-      'PHP',
-      'Laravel',
-      'MySQL',
-      'MongoDB',
-      'Docker',
-      'GitHub Actions',
-      'AWS (EC2, S3, CloudWatch, Lambda)',
-      'RAG',
-      'Tool calling',
-      'MCP',
-      'Git',
-      'GitHub',
-      'Postman',
-      'Swagger',
-      'Chrome DevTools'
-    ],
-    experience: [ [Object], [Object], [Object] ],
-    education: [ [Object], [Object], [Object] ]
-  }
-}
-
-*/
 
     try {
         const{
